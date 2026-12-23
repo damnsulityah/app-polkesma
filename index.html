@@ -27,7 +27,7 @@
       backdrop-filter:blur(10px); border-radius:36px; padding:24px;
       box-shadow:0 25px 50px -10px rgba(0,91,143,.25), inset 0 1px 2px rgba(255,255,255,.7);
       border:1px solid rgba(255,255,255,.5); transition:background .3s;
-      position:relative; min-height:80vh;
+      position:relative; min-height:80vh; overflow:hidden;
     }
     body.dark-mode .app-container {
       background:rgba(18,38,54,.85); border-color:rgba(255,255,255,.08);
@@ -161,29 +161,27 @@
     .menu-item span { font-weight:700; font-size:.82rem; color:var(--kemenkes-blue-dark); }
     body.dark-mode .menu-item span { color:#e2e8f0; }
 
-    /* HALAMAN FITUR */
+    /* HALAMAN FITUR (halaman tersendiri, topbar sticky) */
     .feature-page {
       display:none; flex-direction:column;
       position:absolute; inset:0; background:white;
-      border-radius:36px; overflow:hidden;
+      border-radius:36px; overflow-y:auto; overflow-x:hidden;
       z-index:100;
     }
     body.dark-mode .feature-page { background:#122838; }
     .feature-page.active { display:flex; }
 
-    /* TOPBAR STICKY */
+    /* TOPBAR STICKY: ikut saat scroll */
     .feature-topbar {
       display:flex; align-items:center; gap:12px;
-      padding:20px 24px 14px 24px;
-      background:white;
+      padding:24px 24px 14px; margin-bottom:0;
       border-bottom:2px solid #e6f2f7;
-      flex-shrink:0;
       position:sticky; top:0; z-index:10;
+      background:white;
+      flex-shrink:0;
     }
-    body.dark-mode .feature-topbar {
-      background:#122838;
-      border-bottom-color:#234153;
-    }
+    body.dark-mode .feature-topbar { background:#122838; border-bottom-color:#234153; }
+
     .btn-back {
       background:#f2f8fb; border:1px solid #d9e8f0; border-radius:50%; width:40px; height:40px;
       display:flex; align-items:center; justify-content:center; cursor:pointer;
@@ -198,14 +196,7 @@
     body.dark-mode .feature-topbar h3 { color:#f0f8fc; }
     .feature-topbar h3 i { color:var(--kemenkes-teal); }
 
-    /* BODY SCROLLABLE */
-    .feature-body {
-      display:flex; flex-direction:column; gap:12px;
-      padding:16px 24px 24px 24px;
-      overflow-y:auto;
-      flex:1;
-      -webkit-overflow-scrolling:touch;
-    }
+    .feature-body { display:flex; flex-direction:column; gap:12px; padding:16px 24px 24px; }
 
     .info-row {
       display:flex; justify-content:space-between; align-items:center;
@@ -249,6 +240,7 @@
     }
     body.dark-mode .card-box { background:#0f2231; border-color:#234153; color:#e2e8f0; }
 
+    /* KTM */
     .ktm-full-card {
       background:#f8fcfe; border-radius:20px; padding:12px; border:2px solid rgba(0,167,157,.2);
       overflow:hidden;
@@ -264,6 +256,7 @@
     .feature-detail .prodi { font-size:.8rem; opacity:.88; margin-bottom:8px; }
     .feature-detail .direktur { font-size:.72rem; opacity:.85; border-top:1px solid rgba(255,255,255,.2); padding-top:8px; }
 
+    /* PRESENSI SCAN */
     .scan-area {
       background:linear-gradient(135deg,var(--kemenkes-blue-dark) 0%,var(--kemenkes-blue) 60%,var(--kemenkes-teal) 100%);
       border-radius:22px; padding:28px 20px; text-align:center; color:white;
@@ -291,6 +284,7 @@
     .btn-scan:active { transform:scale(.97); }
     .btn-scan i { color:var(--kemenkes-teal); }
 
+    /* PEMBAYARAN: VA */
     .va-box {
       background:linear-gradient(135deg,#e6f5f3 0%,#d4eef0 100%);
       border:2px dashed var(--kemenkes-teal); border-radius:18px; padding:18px;
@@ -328,8 +322,8 @@
       .ktm-info-inner { padding:16px 18px; }
       .ktm-info-inner .nama { font-size:1.15rem; }
       .feature-page { border-radius:26px; }
-      .feature-topbar { padding:16px 18px 12px 18px; }
-      .feature-body { padding:14px 18px 20px 18px; }
+      .feature-topbar { padding:18px 18px 12px; }
+      .feature-body { padding:14px 18px 20px; }
       .scan-frame { width:150px; height:150px; font-size:52px; }
     }
   </style>
@@ -397,6 +391,7 @@
         </button>
       </div>
 
+      <!-- BAR INFO MAHASISWA -->
       <div class="ktm-info-bar">
         <div class="ktm-info-inner">
           <div class="nama">MUHAMMAD EGA SATRIA ZACHARY</div>
@@ -409,6 +404,7 @@
         </div>
       </div>
 
+      <!-- MENU FITUR -->
       <div class="menu-grid">
         <div class="menu-item" onclick="openFeature('ktm')">
           <i class="fas fa-id-card"></i><span>E-KTM</span>
@@ -434,7 +430,7 @@
       </div>
     </div>
 
-    <!-- ===== E-KTM ===== -->
+    <!-- ===== HALAMAN: E-KTM ===== -->
     <div class="feature-page" id="featureKtm">
       <div class="feature-topbar">
         <button class="btn-back" onclick="closeFeature('ktm')"><i class="fas fa-arrow-left"></i></button>
@@ -453,7 +449,7 @@
       </div>
     </div>
 
-    <!-- ===== JADWAL ===== -->
+    <!-- ===== HALAMAN: JADWAL KULIAH ===== -->
     <div class="feature-page" id="featureJadwal">
       <div class="feature-topbar">
         <button class="btn-back" onclick="closeFeature('jadwal')"><i class="fas fa-arrow-left"></i></button>
@@ -494,7 +490,7 @@
       </div>
     </div>
 
-    <!-- ===== KHS ===== -->
+    <!-- ===== HALAMAN: KHS ===== -->
     <div class="feature-page" id="featureKhs">
       <div class="feature-topbar">
         <button class="btn-back" onclick="closeFeature('khs')"><i class="fas fa-arrow-left"></i></button>
@@ -532,7 +528,7 @@
       </div>
     </div>
 
-    <!-- ===== PEMBAYARAN ===== -->
+    <!-- ===== HALAMAN: PEMBAYARAN ===== -->
     <div class="feature-page" id="featurePembayaran">
       <div class="feature-topbar">
         <button class="btn-back" onclick="closeFeature('pembayaran')"><i class="fas fa-arrow-left"></i></button>
@@ -580,7 +576,7 @@
       </div>
     </div>
 
-    <!-- ===== PERPUSTAKAAN ===== -->
+    <!-- ===== HALAMAN: PERPUSTAKAAN ===== -->
     <div class="feature-page" id="featurePerpustakaan">
       <div class="feature-topbar">
         <button class="btn-back" onclick="closeFeature('perpustakaan')"><i class="fas fa-arrow-left"></i></button>
@@ -623,7 +619,7 @@
       </div>
     </div>
 
-    <!-- ===== PRESENSI ===== -->
+    <!-- ===== HALAMAN: PRESENSI ===== -->
     <div class="feature-page" id="featurePresensi">
       <div class="feature-topbar">
         <button class="btn-back" onclick="closeFeature('presensi')"><i class="fas fa-arrow-left"></i></button>
@@ -667,7 +663,7 @@
       </div>
     </div>
 
-    <!-- ===== PENGATURAN ===== -->
+    <!-- ===== HALAMAN: PENGATURAN ===== -->
     <div class="feature-page" id="featurePengaturan">
       <div class="feature-topbar">
         <button class="btn-back" onclick="closeFeature('pengaturan')"><i class="fas fa-arrow-left"></i></button>
@@ -777,9 +773,7 @@
       if (!el) return;
       document.querySelectorAll('.feature-page').forEach(p => p.classList.remove('active'));
       el.classList.add('active');
-      // Reset scroll body ke atas saat membuka halaman fitur
-      const body = el.querySelector('.feature-body');
-      if (body) body.scrollTop = 0;
+      el.scrollTop = 0;
       if (name === 'pengaturan') {
         const settingTheme = document.getElementById('settingTheme');
         if (settingTheme) settingTheme.textContent = darkMode ? 'Gelap' : 'Terang';
