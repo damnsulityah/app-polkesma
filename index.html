@@ -27,6 +27,7 @@
       backdrop-filter:blur(10px); border-radius:36px; padding:24px;
       box-shadow:0 25px 50px -10px rgba(0,91,143,.25), inset 0 1px 2px rgba(255,255,255,.7);
       border:1px solid rgba(255,255,255,.5); transition:background .3s;
+      position:relative; min-height:80vh;
     }
     body.dark-mode .app-container {
       background:rgba(18,38,54,.85); border-color:rgba(255,255,255,.08);
@@ -103,12 +104,6 @@
     .btn-fingerprint i { font-size:1.2rem; color:var(--kemenkes-teal); }
     .btn-fingerprint:active { transform:scale(.98); background:#e6f5f3; }
     body.dark-mode .btn-fingerprint { background:#1d3445; color:#cde8f5; border-color:var(--kemenkes-teal); }
-    .demo-hint {
-      margin-top:16px; font-size:.74rem; color:var(--kemenkes-blue-dark);
-      background:#e6f5f3; padding:9px 12px; border-radius:30px;
-      display:inline-block; border:1px dashed var(--kemenkes-teal);
-    }
-    body.dark-mode .demo-hint { background:#1d3a42; color:#a9dcd6; }
 
     /* DASHBOARD */
     .dashboard-section { display:none; flex-direction:column; }
@@ -130,7 +125,7 @@
     }
     body.dark-mode .btn-logout { background:#3a2222; color:#f1948a; border-color:#5c3a3a; }
 
-    /* BAR BAWAH TENGAH */
+    /* BAR INFO MAHASISWA */
     .ktm-info-bar { display:flex; justify-content:center; margin-bottom:24px; }
     .ktm-info-inner {
       background:linear-gradient(135deg,var(--kemenkes-blue-dark) 0%,var(--kemenkes-blue) 60%,var(--kemenkes-teal) 100%);
@@ -166,41 +161,86 @@
     .menu-item span { font-weight:700; font-size:.82rem; color:var(--kemenkes-blue-dark); }
     body.dark-mode .menu-item span { color:#e2e8f0; }
 
-    /* HALAMAN FITUR (overlay) */
+    /* HALAMAN FITUR (bukan overlay, halaman tersendiri) */
     .feature-page {
-      display:none; position:fixed; inset:0; background:rgba(0,30,50,.55);
-      backdrop-filter:blur(4px); z-index:1000; justify-content:center; align-items:center; padding:20px;
+      display:none; flex-direction:column;
+      position:absolute; inset:0; background:white;
+      border-radius:36px; padding:24px; overflow-y:auto;
+      z-index:100;
     }
+    body.dark-mode .feature-page { background:#122838; }
     .feature-page.active { display:flex; }
-    .feature-content {
-      background:white; border-radius:28px; padding:24px; width:100%; max-width:680px;
-      max-height:88vh; overflow-y:auto; box-shadow:0 30px 60px -15px rgba(0,0,0,.4);
-      border:2px solid rgba(0,167,157,.25); position:relative;
+
+    .feature-topbar {
+      display:flex; align-items:center; gap:12px; margin-bottom:20px;
+      padding-bottom:14px; border-bottom:2px solid #e6f2f7; flex-shrink:0;
     }
-    body.dark-mode .feature-content { background:#142838; border-color:#234153; }
-    .feature-header {
-      display:flex; justify-content:space-between; align-items:center;
-      margin-bottom:18px; padding-bottom:12px; border-bottom:2px solid #e6f2f7;
-    }
-    body.dark-mode .feature-header { border-bottom-color:#234153; }
-    .feature-header h3 { font-size:1.2rem; font-weight:800; color:var(--kemenkes-blue-dark); display:flex; align-items:center; gap:8px; }
-    body.dark-mode .feature-header h3 { color:#f0f8fc; }
-    .feature-header h3 i { color:var(--kemenkes-teal); }
-    .btn-close {
-      background:#f2f8fb; border:1px solid #d9e8f0; border-radius:50%; width:36px; height:36px;
+    body.dark-mode .feature-topbar { border-bottom-color:#234153; }
+    .btn-back {
+      background:#f2f8fb; border:1px solid #d9e8f0; border-radius:50%; width:40px; height:40px;
       display:flex; align-items:center; justify-content:center; cursor:pointer;
       color:var(--kemenkes-blue-dark); font-size:1rem; transition:all .2s; flex-shrink:0;
     }
-    .btn-close:hover { background:#e6f5f3; border-color:var(--kemenkes-teal); }
-    body.dark-mode .btn-close { background:#1d3445; border-color:#2c4d63; color:#cde8f5; }
+    .btn-back:hover { background:#e6f5f3; border-color:var(--kemenkes-teal); }
+    body.dark-mode .btn-back { background:#1d3445; border-color:#2c4d63; color:#cde8f5; }
+    .feature-topbar h3 {
+      font-size:1.2rem; font-weight:800; color:var(--kemenkes-blue-dark);
+      display:flex; align-items:center; gap:8px;
+    }
+    body.dark-mode .feature-topbar h3 { color:#f0f8fc; }
+    .feature-topbar h3 i { color:var(--kemenkes-teal); }
 
+    .feature-body { display:flex; flex-direction:column; gap:12px; padding-bottom:10px; }
+
+    .info-row {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:12px 16px; background:#f2f8fb; border-radius:14px;
+      border:1px solid #e0edf4; font-size:.88rem;
+    }
+    body.dark-mode .info-row { background:#1d3445; border-color:#2c4d63; color:#e2e8f0; }
+    .info-row .label { color:var(--text-muted); font-weight:600; }
+    body.dark-mode .info-row .label { color:#8fb0c4; }
+    .info-row .value { font-weight:700; color:var(--kemenkes-blue-dark); text-align:right; }
+    body.dark-mode .info-row .value { color:#f0f8fc; }
+
+    .table-wrap { overflow-x:auto; border-radius:14px; border:1px solid #e0edf4; }
+    body.dark-mode .table-wrap { border-color:#2c4d63; }
+    table { width:100%; border-collapse:collapse; font-size:.82rem; }
+    th {
+      background:linear-gradient(135deg,var(--kemenkes-blue) 0%,var(--kemenkes-teal) 100%);
+      color:white; padding:10px 12px; text-align:left; font-weight:700;
+    }
+    td { padding:10px 12px; border-bottom:1px solid #e8f2f7; color:var(--text-dark); }
+    body.dark-mode td { border-bottom-color:#234153; color:#e2e8f0; }
+    tr:last-child td { border-bottom:none; }
+    body.dark-mode tr:nth-child(even) td { background:#162d3e; }
+
+    .badge-status { display:inline-block; padding:3px 10px; border-radius:20px; font-size:.72rem; font-weight:700; }
+    .badge-ok { background:#d1fae5; color:#065f46; }
+    .badge-warn { background:#fef3c7; color:#92400e; }
+    .badge-info { background:#dbeafe; color:#1e40af; }
+    body.dark-mode .badge-ok { background:#064e3b; color:#6ee7b7; }
+    body.dark-mode .badge-warn { background:#78350f; color:#fcd34d; }
+    body.dark-mode .badge-info { background:#1e3a5f; color:#93c5fd; }
+
+    .section-title {
+      font-size:.82rem; font-weight:800; color:var(--kemenkes-teal);
+      text-transform:uppercase; letter-spacing:.5px; margin:6px 0 2px;
+    }
+
+    .card-box {
+      background:#f8fcfe; border-radius:18px; padding:16px;
+      border:1px solid #e0edf4; font-size:.86rem;
+    }
+    body.dark-mode .card-box { background:#0f2231; border-color:#234153; color:#e2e8f0; }
+
+    /* KTM */
     .ktm-full-card {
       background:#f8fcfe; border-radius:20px; padding:12px; border:2px solid rgba(0,167,157,.2);
       overflow:hidden;
     }
     body.dark-mode .ktm-full-card { background:#0f2231; border-color:#234153; }
     .ktm-full-card img { width:100%; height:auto; display:block; border-radius:14px; object-fit:contain; }
-
     .feature-detail {
       margin-top:16px; background:linear-gradient(135deg,var(--kemenkes-blue-dark) 0%,var(--kemenkes-blue) 60%,var(--kemenkes-teal) 100%);
       color:white; border-radius:18px; padding:16px 20px; text-align:center;
@@ -209,6 +249,56 @@
     .feature-detail .nim { font-size:.88rem; opacity:.92; margin-bottom:6px; }
     .feature-detail .prodi { font-size:.8rem; opacity:.88; margin-bottom:8px; }
     .feature-detail .direktur { font-size:.72rem; opacity:.85; border-top:1px solid rgba(255,255,255,.2); padding-top:8px; }
+
+    /* PRESENSI SCAN */
+    .scan-area {
+      background:linear-gradient(135deg,var(--kemenkes-blue-dark) 0%,var(--kemenkes-blue) 60%,var(--kemenkes-teal) 100%);
+      border-radius:22px; padding:28px 20px; text-align:center; color:white;
+      position:relative; overflow:hidden;
+    }
+    .scan-frame {
+      width:180px; height:180px; margin:0 auto 16px; border-radius:24px;
+      border:3px dashed rgba(255,255,255,.6); display:flex; align-items:center;
+      justify-content:center; font-size:64px; color:rgba(255,255,255,.9);
+      position:relative; background:rgba(255,255,255,.08);
+    }
+    .scan-frame::before, .scan-frame::after {
+      content:''; position:absolute; width:26px; height:26px; border:4px solid var(--kemenkes-teal-light);
+    }
+    .scan-frame::before { top:-2px; left:-2px; border-right:none; border-bottom:none; border-radius:8px 0 0 0; }
+    .scan-frame::after { bottom:-2px; right:-2px; border-left:none; border-top:none; border-radius:0 0 8px 0; }
+    .scan-area h4 { font-size:1.05rem; font-weight:800; margin-bottom:4px; }
+    .scan-area p { font-size:.82rem; opacity:.85; margin-bottom:14px; }
+    .btn-scan {
+      background:white; color:var(--kemenkes-blue-dark); border:none; border-radius:14px;
+      padding:12px 24px; font-weight:800; font-size:.9rem; cursor:pointer;
+      display:inline-flex; align-items:center; gap:8px; transition:all .2s;
+      box-shadow:0 8px 18px -6px rgba(0,0,0,.3);
+    }
+    .btn-scan:active { transform:scale(.97); }
+    .btn-scan i { color:var(--kemenkes-teal); }
+
+    /* PEMBAYARAN: VA */
+    .va-box {
+      background:linear-gradient(135deg,#e6f5f3 0%,#d4eef0 100%);
+      border:2px dashed var(--kemenkes-teal); border-radius:18px; padding:18px;
+      text-align:center;
+    }
+    body.dark-mode .va-box { background:#0f2a33; border-color:var(--kemenkes-teal-light); }
+    .va-box .va-label { font-size:.78rem; font-weight:700; color:var(--kemenkes-teal); text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px; }
+    .va-box .va-number {
+      font-size:1.5rem; font-weight:800; color:var(--kemenkes-blue-dark);
+      letter-spacing:2px; margin-bottom:4px; word-break:break-all;
+    }
+    body.dark-mode .va-box .va-number { color:#e8f4fb; }
+    .va-box .va-bank { font-size:.82rem; color:var(--text-muted); font-weight:600; }
+    body.dark-mode .va-box .va-bank { color:#8fb0c4; }
+    .btn-copy {
+      margin-top:10px; background:var(--kemenkes-blue); color:white; border:none;
+      border-radius:10px; padding:8px 16px; font-size:.78rem; font-weight:700;
+      cursor:pointer; display:inline-flex; align-items:center; gap:6px;
+    }
+    .btn-copy:active { transform:scale(.97); }
 
     .toast {
       position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px);
@@ -225,7 +315,8 @@
       .logo-icon { width:46px; height:46px; }
       .ktm-info-inner { padding:16px 18px; }
       .ktm-info-inner .nama { font-size:1.15rem; }
-      .feature-content { padding:18px; }
+      .feature-page { padding:18px; border-radius:26px; }
+      .scan-frame { width:150px; height:150px; font-size:52px; }
     }
   </style>
 </head>
@@ -259,14 +350,14 @@
           <label>NIM</label>
           <div class="input-wrapper">
             <i class="fas fa-id-badge"></i>
-            <input type="text" id="nimInput" placeholder="Contoh: P17521231004" value="P17521231004">
+            <input type="text" id="nimInput" placeholder="Masukkan NIM">
           </div>
         </div>
         <div class="input-group">
           <label>Password</label>
           <div class="input-wrapper">
             <i class="fas fa-lock"></i>
-            <input type="password" id="passwordInput" placeholder="Masukkan password" value="password">
+            <input type="password" id="passwordInput" placeholder="Masukkan password">
           </div>
         </div>
 
@@ -277,10 +368,6 @@
         <button class="btn-fingerprint" id="fingerprintBtn">
           <i class="fas fa-fingerprint"></i> Masuk dengan Fingerprint
         </button>
-
-        <div class="demo-hint">
-          <i class="fas fa-info-circle"></i> Demo: <strong>P17521231004</strong> / <strong>password</strong>
-        </div>
       </div>
     </div>
 
@@ -289,14 +376,14 @@
       <div class="welcome-bar">
         <div>
           <h2>Selamat Datang, <span id="welcomeName">Muhammad Ega Satria Zachary</span></h2>
-          <p>Silakan pilih menu di bawah ini</p>
+          <p>Semester 7 · Tahun Akademik 2026/2027</p>
         </div>
         <button class="btn-logout" id="logoutBtn">
           <i class="fas fa-sign-out-alt"></i> Keluar
         </button>
       </div>
 
-      <!-- BAR INFO MAHASISWA (bawah tengah) -->
+      <!-- BAR INFO MAHASISWA -->
       <div class="ktm-info-bar">
         <div class="ktm-info-inner">
           <div class="nama">MUHAMMAD EGA SATRIA ZACHARY</div>
@@ -314,45 +401,274 @@
         <div class="menu-item" onclick="openFeature('ktm')">
           <i class="fas fa-id-card"></i><span>E-KTM</span>
         </div>
-        <div class="menu-item" onclick="showToast('Jadwal kuliah belum tersedia')">
+        <div class="menu-item" onclick="openFeature('jadwal')">
           <i class="fas fa-calendar-alt"></i><span>Jadwal Kuliah</span>
         </div>
-        <div class="menu-item" onclick="showToast('KHS belum tersedia')">
+        <div class="menu-item" onclick="openFeature('khs')">
           <i class="fas fa-file-alt"></i><span>KHS</span>
         </div>
-        <div class="menu-item" onclick="showToast('Pembayaran belum tersedia')">
+        <div class="menu-item" onclick="openFeature('pembayaran')">
           <i class="fas fa-credit-card"></i><span>Pembayaran</span>
         </div>
-        <div class="menu-item" onclick="showToast('Perpustakaan belum tersedia')">
+        <div class="menu-item" onclick="openFeature('perpustakaan')">
           <i class="fas fa-book-open"></i><span>Perpustakaan</span>
         </div>
-        <div class="menu-item" onclick="showToast('Presensi belum tersedia')">
+        <div class="menu-item" onclick="openFeature('presensi')">
           <i class="fas fa-fingerprint"></i><span>Presensi</span>
         </div>
-        <div class="menu-item" onclick="showToast('Pengaturan belum tersedia')">
+        <div class="menu-item" onclick="openFeature('pengaturan')">
           <i class="fas fa-cog"></i><span>Pengaturan</span>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- HALAMAN FITUR: E-KTM -->
-  <div class="feature-page" id="featureKtm">
-    <div class="feature-content">
-      <div class="feature-header">
+    <!-- ===== HALAMAN: E-KTM ===== -->
+    <div class="feature-page" id="featureKtm">
+      <div class="feature-topbar">
+        <button class="btn-back" onclick="closeFeature('ktm')"><i class="fas fa-arrow-left"></i></button>
         <h3><i class="fas fa-id-card"></i> E-KTM</h3>
-        <button class="btn-close" onclick="closeFeature('ktm')">
-          <i class="fas fa-times"></i>
-        </button>
       </div>
-      <div class="ktm-full-card">
-        <img src="https://drive.google.com/thumbnail?id=1FtpdTXbAjnhKc8DmOHTMOu_zwIN_7BJL&sz=w1200" alt="E-KTM Muhammad Ega Satria Zachary">
+      <div class="feature-body">
+        <div class="ktm-full-card">
+          <img src="https://drive.google.com/thumbnail?id=1FtpdTXbAjnhKc8DmOHTMOu_zwIN_7BJL&sz=w1200" alt="E-KTM Muhammad Ega Satria Zachary">
+        </div>
+        <div class="feature-detail">
+          <div class="nama">MUHAMMAD EGA SATRIA ZACHARY</div>
+          <div class="nim">P17521231004</div>
+          <div class="prodi">D4 KESELAMATAN DAN KESEHATAN KERJA</div>
+          <div class="direktur">Direktur: Dr. Siti Nur Kholifah, SKM., M.Kep., Sp.Kom.</div>
+        </div>
       </div>
-      <div class="feature-detail">
-        <div class="nama">MUHAMMAD EGA SATRIA ZACHARY</div>
-        <div class="nim">P17521231004</div>
-        <div class="prodi">D4 KESELAMATAN DAN KESEHATAN KERJA</div>
-        <div class="direktur">Direktur: Dr. Siti Nur Kholifah, SKM., M.Kep., Sp.Kom.</div>
+    </div>
+
+    <!-- ===== HALAMAN: JADWAL KULIAH ===== -->
+    <div class="feature-page" id="featureJadwal">
+      <div class="feature-topbar">
+        <button class="btn-back" onclick="closeFeature('jadwal')"><i class="fas fa-arrow-left"></i></button>
+        <h3><i class="fas fa-calendar-alt"></i> Jadwal Kuliah</h3>
+      </div>
+      <div class="feature-body">
+        <div class="info-row"><span class="label">Semester</span><span class="value">7 (Tujuh)</span></div>
+        <div class="info-row"><span class="label">Tahun Akademik</span><span class="value">2026/2027</span></div>
+        <div class="info-row"><span class="label">Program Studi</span><span class="value">D4 Keselamatan dan Kesehatan Kerja</span></div>
+
+        <div class="section-title">PKL 3</div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Hari</th><th>Jam</th><th>Kegiatan</th><th>Lokasi</th></tr>
+            <tr><td>Senin–Jumat</td><td>08.00–16.00</td><td>Praktik Kerja Lapangan 3</td><td>Instansi Mitra</td></tr>
+            <tr><td>Sabtu</td><td>08.00–12.00</td><td>Bimbingan PKL 3</td><td>Kampus</td></tr>
+          </table>
+        </div>
+
+        <div class="section-title">PKL 4</div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Hari</th><th>Jam</th><th>Kegiatan</th><th>Lokasi</th></tr>
+            <tr><td>Senin–Jumat</td><td>08.00–16.00</td><td>Praktik Kerja Lapangan 4</td><td>Instansi Mitra</td></tr>
+            <tr><td>Sabtu</td><td>08.00–12.00</td><td>Bimbingan PKL 4</td><td>Kampus</td></tr>
+          </table>
+        </div>
+
+        <div class="section-title">Skripsi</div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Hari</th><th>Jam</th><th>Kegiatan</th><th>Lokasi</th></tr>
+            <tr><td>Senin</td><td>13.00–15.00</td><td>Bimbingan Skripsi</td><td>Ruang Dosen</td></tr>
+            <tr><td>Rabu</td><td>13.00–15.00</td><td>Seminar Proposal</td><td>R. Seminar</td></tr>
+            <tr><td>Jumat</td><td>09.00–11.00</td><td>Konsultasi Bab</td><td>Online / Kampus</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== HALAMAN: KHS ===== -->
+    <div class="feature-page" id="featureKhs">
+      <div class="feature-topbar">
+        <button class="btn-back" onclick="closeFeature('khs')"><i class="fas fa-arrow-left"></i></button>
+        <h3><i class="fas fa-file-alt"></i> Kartu Hasil Studi</h3>
+      </div>
+      <div class="feature-body">
+        <div class="info-row"><span class="label">Semester</span><span class="value">7 (Tujuh)</span></div>
+        <div class="info-row"><span class="label">Tahun Akademik</span><span class="value">2026/2027</span></div>
+        <div class="info-row"><span class="label">IPK</span><span class="value">3.78</span></div>
+
+        <div class="section-title">Nilai Semester 7</div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Mata Kuliah</th><th>SKS</th><th>Nilai</th></tr>
+            <tr><td>PKL 3</td><td>4</td><td>A</td></tr>
+            <tr><td>PKL 4</td><td>4</td><td>A-</td></tr>
+            <tr><td>Skripsi</td><td>6</td><td>B+</td></tr>
+          </table>
+        </div>
+
+        <div class="section-title">Riwayat Semester Sebelumnya</div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Semester</th><th>IPS</th><th>SKS</th></tr>
+            <tr><td>1</td><td>3.45</td><td>18</td></tr>
+            <tr><td>2</td><td>3.60</td><td>19</td></tr>
+            <tr><td>3</td><td>3.70</td><td>20</td></tr>
+            <tr><td>4</td><td>3.75</td><td>20</td></tr>
+            <tr><td>5</td><td>3.72</td><td>18</td></tr>
+            <tr><td>6</td><td>3.80</td><td>18</td></tr>
+          </table>
+        </div>
+
+        <div class="info-row"><span class="label">Total SKS</span><span class="value">113</span></div>
+      </div>
+    </div>
+
+    <!-- ===== HALAMAN: PEMBAYARAN ===== -->
+    <div class="feature-page" id="featurePembayaran">
+      <div class="feature-topbar">
+        <button class="btn-back" onclick="closeFeature('pembayaran')"><i class="fas fa-arrow-left"></i></button>
+        <h3><i class="fas fa-credit-card"></i> Pembayaran</h3>
+      </div>
+      <div class="feature-body">
+        <div class="info-row"><span class="label">Semester</span><span class="value">7 (Gasal 2026/2027)</span></div>
+        <div class="info-row"><span class="label">Total Tagihan</span><span class="value">Rp 2.750.000</span></div>
+        <div class="info-row"><span class="label">Status</span><span class="value"><span class="badge-status badge-warn">BELUM LUNAS</span></span></div>
+        <div class="info-row"><span class="label">Batas Pembayaran</span><span class="value">31 Agustus 2026</span></div>
+
+        <div class="section-title">Virtual Account</div>
+        <div class="va-box">
+          <div class="va-label">Virtual Account BNI</div>
+          <div class="va-number" id="vaNumber">9888 0817 5212 3100 4</div>
+          <div class="va-bank">a.n. MUHAMMAD EGA SATRIA ZACHARY</div>
+          <button class="btn-copy" onclick="copyVA()">
+            <i class="fas fa-copy"></i> Salin Nomor VA
+          </button>
+        </div>
+
+        <div class="section-title">Rincian Tagihan</div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Komponen</th><th>Jumlah</th></tr>
+            <tr><td>UKT Semester 7</td><td>Rp 2.500.000</td></tr>
+            <tr><td>Biaya Praktik PKL</td><td>Rp 150.000</td></tr>
+            <tr><td>Biaya Wisuda (cicilan)</td><td>Rp 100.000</td></tr>
+          </table>
+        </div>
+
+        <div class="section-title">Riwayat Pembayaran</div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Semester</th><th>Tanggal</th><th>Status</th></tr>
+            <tr><td>6</td><td>12 Agu 2026</td><td><span class="badge-status badge-ok">LUNAS</span></td></tr>
+            <tr><td>5</td><td>10 Feb 2026</td><td><span class="badge-status badge-ok">LUNAS</span></td></tr>
+            <tr><td>4</td><td>08 Agu 2025</td><td><span class="badge-status badge-ok">LUNAS</span></td></tr>
+          </table>
+        </div>
+
+        <div class="card-box">
+          <strong>Catatan:</strong> Pembayaran dapat dilakukan melalui mobile banking, ATM, atau agen bank dengan memasukkan nomor Virtual Account di atas. Status akan terupdate otomatis dalam 1×24 jam.
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== HALAMAN: PERPUSTAKAAN ===== -->
+    <div class="feature-page" id="featurePerpustakaan">
+      <div class="feature-topbar">
+        <button class="btn-back" onclick="closeFeature('perpustakaan')"><i class="fas fa-arrow-left"></i></button>
+        <h3><i class="fas fa-book-open"></i> Perpustakaan</h3>
+      </div>
+      <div class="feature-body">
+        <div class="info-row"><span class="label">Buku Dipinjam</span><span class="value">3</span></div>
+        <div class="info-row"><span class="label">Jatuh Tempo Terdekat</span><span class="value">20 Desember 2026</span></div>
+        <div class="info-row"><span class="label">Denda</span><span class="value">Rp 0</span></div>
+
+        <div class="section-title">Buku Sedang Dipinjam</div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Judul Buku</th><th>Tgl Pinjam</th><th>Jatuh Tempo</th><th>Status</th></tr>
+            <tr><td>Dasar-Dasar K3</td><td>01 Des 2026</td><td>20 Des 2026</td><td><span class="badge-status badge-ok">Dipinjam</span></td></tr>
+            <tr><td>Higiene Perusahaan</td><td>05 Des 2026</td><td>22 Des 2026</td><td><span class="badge-status badge-warn">Jatuh Tempo Dekat</span></td></tr>
+            <tr><td>Ergonomi Kerja</td><td>10 Des 2026</td><td>25 Des 2026</td><td><span class="badge-status badge-ok">Dipinjam</span></td></tr>
+          </table>
+        </div>
+
+        <div class="section-title">Riwayat Peminjaman</div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Judul Buku</th><th>Tgl Kembali</th><th>Status</th></tr>
+            <tr><td>Keselamatan Kerja</td><td>15 Nov 2026</td><td><span class="badge-status badge-ok">Dikembalikan</span></td></tr>
+            <tr><td>Kesehatan Lingkungan</td><td>02 Nov 2026</td><td><span class="badge-status badge-ok">Dikembalikan</span></td></tr>
+            <tr><td>Manajemen Risiko</td><td>20 Okt 2026</td><td><span class="badge-status badge-ok">Dikembalikan</span></td></tr>
+          </table>
+        </div>
+
+        <div class="section-title">Koleksi Rekomendasi</div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Judul Buku</th><th>Penulis</th><th>Ketersediaan</th></tr>
+            <tr><td>K3 Pertambangan</td><td>Prof. Dr. Ir. A. Rahman</td><td><span class="badge-status badge-ok">Tersedia</span></td></tr>
+            <tr><td>Keselamatan Konstruksi</td><td>Ir. Budi Wibowo</td><td><span class="badge-status badge-warn">Dipinjam</span></td></tr>
+            <tr><td>Audit K3</td><td>Dr. Sri Wahyuni</td><td><span class="badge-status badge-ok">Tersedia</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== HALAMAN: PRESENSI ===== -->
+    <div class="feature-page" id="featurePresensi">
+      <div class="feature-topbar">
+        <button class="btn-back" onclick="closeFeature('presensi')"><i class="fas fa-arrow-left"></i></button>
+        <h3><i class="fas fa-fingerprint"></i> Presensi</h3>
+      </div>
+      <div class="feature-body">
+        <div class="info-row"><span class="label">Semester</span><span class="value">7 (Tujuh)</span></div>
+        <div class="info-row"><span class="label">Tahun Akademik</span><span class="value">2026/2027</span></div>
+        <div class="info-row"><span class="label">Kehadiran</span><span class="value">94%</span></div>
+        <div class="info-row"><span class="label">Hadir</span><span class="value">32 pertemuan</span></div>
+        <div class="info-row"><span class="label">Izin / Sakit</span><span class="value">2 pertemuan</span></div>
+        <div class="info-row"><span class="label">Alpa</span><span class="value">0 pertemuan</span></div>
+
+        <div class="section-title">Scan Presensi</div>
+        <div class="scan-area">
+          <div class="scan-frame">
+            <i class="fas fa-qrcode"></i>
+          </div>
+          <h4>Scan QR Presensi</h4>
+          <p>Scan kode QR yang ditampilkan dosen di ruang kelas</p>
+          <button class="btn-scan" onclick="simulateScan()">
+            <i class="fas fa-camera"></i> Buka Kamera Scan
+          </button>
+        </div>
+
+        <div class="section-title">Riwayat Presensi Terakhir</div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Tanggal</th><th>Kegiatan</th><th>Status</th></tr>
+            <tr><td>22 Des 2026</td><td>Bimbingan Skripsi</td><td><span class="badge-status badge-ok">Hadir</span></td></tr>
+            <tr><td>21 Des 2026</td><td>PKL 4</td><td><span class="badge-status badge-ok">Hadir</span></td></tr>
+            <tr><td>20 Des 2026</td><td>PKL 3</td><td><span class="badge-status badge-warn">Izin</span></td></tr>
+            <tr><td>19 Des 2026</td><td>Seminar Proposal</td><td><span class="badge-status badge-ok">Hadir</span></td></tr>
+            <tr><td>18 Des 2026</td><td>Bimbingan PKL 4</td><td><span class="badge-status badge-ok">Hadir</span></td></tr>
+          </table>
+        </div>
+
+        <div class="card-box">
+          <strong>Info:</strong> Presensi PKL 3 dan PKL 4 dilakukan melalui QR yang diberikan pembimbing lapangan. Presensi skripsi dilakukan melalui QR di ruang bimbingan.
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== HALAMAN: PENGATURAN ===== -->
+    <div class="feature-page" id="featurePengaturan">
+      <div class="feature-topbar">
+        <button class="btn-back" onclick="closeFeature('pengaturan')"><i class="fas fa-arrow-left"></i></button>
+        <h3><i class="fas fa-cog"></i> Pengaturan</h3>
+      </div>
+      <div class="feature-body">
+        <div class="info-row"><span class="label">Nama</span><span class="value">Muhammad Ega Satria Zachary</span></div>
+        <div class="info-row"><span class="label">NIM</span><span class="value">P17521231004</span></div>
+        <div class="info-row"><span class="label">Prodi</span><span class="value">D4 Keselamatan dan Kesehatan Kerja</span></div>
+        <div class="info-row"><span class="label">Semester</span><span class="value">7 (Tujuh)</span></div>
+        <div class="info-row"><span class="label">Tahun Akademik</span><span class="value">2026/2027</span></div>
+        <div class="info-row"><span class="label">Tema</span><span class="value" id="settingTheme">Terang</span></div>
+        <div class="info-row"><span class="label">Versi Aplikasi</span><span class="value">1.0.0</span></div>
       </div>
     </div>
   </div>
@@ -426,28 +742,73 @@
     function logout() {
       loginSection.style.display = 'flex';
       dashboardSection.style.display = 'none';
-      nimInput.value = 'P17521231004';
-      passwordInput.value = 'password';
+      nimInput.value = '';
+      passwordInput.value = '';
       sessionStorage.removeItem('loggedIn');
       showToast('Anda telah keluar.');
     }
 
-    // Buka/tutup halaman fitur
+    // Peta fitur -> id halaman
+    const featureMap = {
+      ktm: 'featureKtm',
+      jadwal: 'featureJadwal',
+      khs: 'featureKhs',
+      pembayaran: 'featurePembayaran',
+      perpustakaan: 'featurePerpustakaan',
+      presensi: 'featurePresensi',
+      pengaturan: 'featurePengaturan'
+    };
+
     function openFeature(name) {
-      if (name === 'ktm') {
-        document.getElementById('featureKtm').classList.add('active');
-      }
-    }
-    function closeFeature(name) {
-      if (name === 'ktm') {
-        document.getElementById('featureKtm').classList.remove('active');
+      const id = featureMap[name];
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      // Sembunyikan semua halaman fitur lain
+      document.querySelectorAll('.feature-page').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      el.scrollTop = 0;
+      if (name === 'pengaturan') {
+        const settingTheme = document.getElementById('settingTheme');
+        if (settingTheme) settingTheme.textContent = darkMode ? 'Gelap' : 'Terang';
       }
     }
 
-    // Tutup overlay jika klik di luar konten
-    document.getElementById('featureKtm').addEventListener('click', function(e) {
-      if (e.target === this) this.classList.remove('active');
+    function closeFeature(name) {
+      const id = featureMap[name];
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('active');
+    }
+
+    // Tutup dengan tombol Escape (desktop)
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.feature-page.active').forEach(p => p.classList.remove('active'));
+      }
     });
+
+    // Simulasi scan QR presensi
+    function simulateScan() {
+      showToast('Membuka kamera... arahkan ke QR presensi');
+      setTimeout(() => {
+        showToast('Presensi berhasil! Kehadiran tercatat.');
+      }, 1500);
+    }
+
+    // Copy VA
+    function copyVA() {
+      const va = document.getElementById('vaNumber').textContent.replace(/\s/g, '');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(va).then(() => {
+          showToast('Nomor Virtual Account disalin.');
+        }).catch(() => {
+          showToast('Nomor VA: ' + va);
+        });
+      } else {
+        showToast('Nomor VA: ' + va);
+      }
+    }
 
     function showToast(message) {
       toast.textContent = message;
@@ -467,6 +828,8 @@
         themeText.textContent = 'Mode Gelap';
       }
       localStorage.setItem('darkMode', darkMode);
+      const settingTheme = document.getElementById('settingTheme');
+      if (settingTheme) settingTheme.textContent = darkMode ? 'Gelap' : 'Terang';
     }
     themeToggle.addEventListener('click', () => { darkMode = !darkMode; applyTheme(); });
 
