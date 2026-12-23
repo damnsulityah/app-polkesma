@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SIA Poltekkes Kemenkes Malang</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --kemenkes-blue: #005b8f;
+      --kemenkes-blue-dark: #003f66;
+      --kemenkes-teal: #00a79d;
+      --kemenkes-teal-light: #4dd0c8;
+      --text-dark: #0f2a3f;
+      --text-muted: #5a7488;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; -webkit-tap-highlight-color:transparent; }
+    body {
+      background: linear-gradient(145deg,#e3f0f7 0%,#d4e8f2 100%);
+      min-height:100vh; display:flex; justify-content:center; align-items:center; padding:16px;
+      transition:background .3s;
+    }
+    body.dark-mode { background: linear-gradient(145deg,#0d1f2d 0%,#081520 100%); }
+    .app-container {
+      width:100%; max-width:1200px; background:rgba(255,255,255,.78);
+      backdrop-filter:blur(10px); border-radius:36px; padding:24px;
+      box-shadow:0 25px 50px -10px rgba(0,91,143,.25), inset 0 1px 2px rgba(255,255,255,.7);
+      border:1px solid rgba(255,255,255,.5); transition:background .3s;
+    }
+    body.dark-mode .app-container {
+      background:rgba(18,38,54,.85); border-color:rgba(255,255,255,.08);
+      box-shadow:0 25px 50px -10px rgba(0,0,0,.6);
+    }
+    .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:12px; }
+    .logo-area { display:flex; align-items:center; gap:12px; }
+    .logo-icon {
+      width:52px; height:52px; border-radius:16px; display:flex; align-items:center;
+      justify-content:center; overflow:hidden; background:white;
+      box-shadow:0 8px 16px -4px rgba(0,91,143,.35);
+      border:2px solid rgba(0,167,157,.35); flex-shrink:0;
+    }
+    .logo-icon img { width:100%; height:100%; object-fit:contain; padding:3px; }
+    .logo-text h1 { font-size:1.5rem; font-weight:800; letter-spacing:-.5px; color:var(--kemenkes-blue-dark); line-height:1.1; }
+    body.dark-mode .logo-text h1 { color:#e8f4fb; }
+    .logo-text span { font-size:.8rem; font-weight:600; color:var(--kemenkes-teal); display:block; margin-top:2px; }
+    body.dark-mode .logo-text span { color:var(--kemenkes-teal-light); }
+    .theme-toggle {
+      background:#ffffffcc; border:1px solid #c5dce8; border-radius:40px; padding:8px 14px;
+      display:flex; align-items:center; gap:8px; cursor:pointer; color:var(--kemenkes-blue-dark);
+      font-weight:600; font-size:.85rem; transition:all .2s;
+    }
+    .theme-toggle:hover { background:#fff; box-shadow:0 4px 10px rgba(0,91,143,.15); }
+    body.dark-mode .theme-toggle { background:#1c3345; border-color:#2c4d63; color:#cde8f5; }
+
+    /* LOGIN */
+    .login-section { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:420px; text-align:center; }
+    .login-card {
+      background:white; border-radius:30px; padding:36px 28px; width:100%; max-width:420px;
+      box-shadow:0 20px 40px -8px rgba(0,91,143,.18); border:1px solid rgba(0,167,157,.15);
+      border-top:5px solid var(--kemenkes-teal); position:relative; overflow:hidden;
+    }
+    body.dark-mode .login-card { background:#142838; border-color:#234153; border-top-color:var(--kemenkes-teal); }
+    .login-card .badge {
+      display:inline-block; background:var(--kemenkes-teal); color:white; font-size:.68rem;
+      font-weight:700; letter-spacing:1px; padding:5px 14px; border-radius:30px;
+      margin-bottom:12px; text-transform:uppercase;
+    }
+    .login-card h2 { font-size:1.6rem; font-weight:800; color:var(--kemenkes-blue-dark); margin-bottom:4px; }
+    body.dark-mode .login-card h2 { color:#f0f8fc; }
+    .login-card p { color:var(--text-muted); margin-bottom:22px; font-size:.88rem; }
+    body.dark-mode .login-card p { color:#8fb0c4; }
+    .input-group { margin-bottom:16px; text-align:left; }
+    .input-group label { display:block; font-size:.78rem; font-weight:700; color:var(--kemenkes-blue-dark); margin-bottom:5px; }
+    body.dark-mode .input-group label { color:#b8d4e3; }
+    .input-wrapper {
+      display:flex; align-items:center; background:#f2f8fb; border-radius:16px; padding:0 14px;
+      border:1.5px solid #d9e8f0; transition:all .2s;
+    }
+    .input-wrapper:focus-within { border-color:var(--kemenkes-teal); box-shadow:0 0 0 4px rgba(0,167,157,.12); }
+    body.dark-mode .input-wrapper { background:#1d3445; border-color:#2c4d63; }
+    .input-wrapper i { color:var(--kemenkes-teal); font-size:.95rem; margin-right:8px; }
+    .input-wrapper input {
+      width:100%; padding:13px 0; background:transparent; border:none; outline:none;
+      font-size:.92rem; color:var(--text-dark); font-weight:500;
+    }
+    body.dark-mode .input-wrapper input { color:#f1f5f9; }
+    .input-wrapper input::placeholder { color:#8aa9bd; font-weight:400; }
+    .btn-primary {
+      background:linear-gradient(135deg,var(--kemenkes-blue) 0%,var(--kemenkes-teal) 100%);
+      color:white; border:none; border-radius:16px; padding:14px; width:100%;
+      font-size:.95rem; font-weight:700; cursor:pointer; transition:all .2s;
+      box-shadow:0 10px 20px -6px rgba(0,91,143,.45); margin-top:6px;
+      display:flex; align-items:center; justify-content:center; gap:8px;
+    }
+    .btn-primary:active { transform:scale(.98); }
+    .btn-fingerprint {
+      background:white; color:var(--kemenkes-blue-dark); border:1.5px solid var(--kemenkes-teal);
+      border-radius:16px; padding:12px; width:100%; font-size:.9rem; font-weight:700;
+      cursor:pointer; margin-top:10px; display:flex; align-items:center;
+      justify-content:center; gap:8px; transition:all .2s;
+    }
+    .btn-fingerprint i { font-size:1.2rem; color:var(--kemenkes-teal); }
+    .btn-fingerprint:active { transform:scale(.98); background:#e6f5f3; }
+    body.dark-mode .btn-fingerprint { background:#1d3445; color:#cde8f5; border-color:var(--kemenkes-teal); }
+    .demo-hint {
+      margin-top:16px; font-size:.74rem; color:var(--kemenkes-blue-dark);
+      background:#e6f5f3; padding:9px 12px; border-radius:30px;
+      display:inline-block; border:1px dashed var(--kemenkes-teal);
+    }
+    body.dark-mode .demo-hint { background:#1d3a42; color:#a9dcd6; }
+
+    /* DASHBOARD */
+    .dashboard-section { display:none; flex-direction:column; }
+    .welcome-bar {
+      display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;
+      flex-wrap:wrap; gap:12px; padding:18px 20px; border-radius:24px;
+      background:linear-gradient(120deg,rgba(0,91,143,.06),rgba(0,167,157,.08));
+      border-left:6px solid var(--kemenkes-teal);
+    }
+    body.dark-mode .welcome-bar { background:linear-gradient(120deg,rgba(0,91,143,.2),rgba(0,167,157,.12)); }
+    .welcome-bar h2 { font-size:1.35rem; font-weight:800; color:var(--kemenkes-blue-dark); }
+    body.dark-mode .welcome-bar h2 { color:#f0f8fc; }
+    .welcome-bar p { color:var(--text-muted); font-size:.82rem; margin-top:2px; }
+    body.dark-mode .welcome-bar p { color:#8fb0c4; }
+    .btn-logout {
+      background:#fff0f0; color:#c0392b; border:1px solid #f5c6c6; border-radius:30px;
+      padding:9px 18px; font-weight:700; font-size:.82rem; cursor:pointer;
+      display:flex; align-items:center; gap:6px;
+    }
+    body.dark-mode .btn-logout { background:#3a2222; color:#f1948a; border-color:#5c3a3a; }
+
+    /* BAR BAWAH TENGAH */
+    .ktm-info-bar { display:flex; justify-content:center; margin-bottom:24px; }
+    .ktm-info-inner {
+      background:linear-gradient(135deg,var(--kemenkes-blue-dark) 0%,var(--kemenkes-blue) 60%,var(--kemenkes-teal) 100%);
+      color:white; border-radius:24px; padding:18px 24px; width:100%; max-width:640px;
+      box-shadow:0 16px 30px -10px rgba(0,91,143,.45); text-align:center;
+      border:1px solid rgba(255,255,255,.2);
+    }
+    .ktm-info-inner .nama { font-size:1.3rem; font-weight:800; letter-spacing:-.3px; line-height:1.2; margin-bottom:4px; }
+    .ktm-info-inner .nim {
+      font-size:.95rem; font-weight:600; opacity:.92; margin-bottom:8px;
+      display:flex; align-items:center; justify-content:center; gap:6px;
+    }
+    .ktm-info-inner .prodi {
+      font-size:.85rem; opacity:.88; margin-bottom:10px;
+      display:flex; align-items:center; justify-content:center; gap:6px;
+    }
+    .ktm-info-inner .direktur {
+      font-size:.75rem; opacity:.85; border-top:1px solid rgba(255,255,255,.2);
+      padding-top:10px; margin-top:4px;
+    }
+    .ktm-info-inner .direktur strong { font-weight:700; opacity:1; }
+
+    .menu-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:14px; }
+    .menu-item {
+      background:white; border-radius:22px; padding:16px 10px; text-align:center;
+      box-shadow:0 8px 16px -6px rgba(0,91,143,.08); border:1px solid #dcebf3;
+      transition:all .2s; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:7px;
+    }
+    .menu-item:active { transform:scale(.97); }
+    body.dark-mode .menu-item { background:#142838; border-color:#234153; }
+    .menu-item i { font-size:1.7rem; color:var(--kemenkes-blue); }
+    body.dark-mode .menu-item i { color:var(--kemenkes-teal-light); }
+    .menu-item span { font-weight:700; font-size:.82rem; color:var(--kemenkes-blue-dark); }
+    body.dark-mode .menu-item span { color:#e2e8f0; }
+
+    /* HALAMAN FITUR (overlay) */
+    .feature-page {
+      display:none; position:fixed; inset:0; background:rgba(0,30,50,.55);
+      backdrop-filter:blur(4px); z-index:1000; justify-content:center; align-items:center; padding:20px;
+    }
+    .feature-page.active { display:flex; }
+    .feature-content {
+      background:white; border-radius:28px; padding:24px; width:100%; max-width:680px;
+      max-height:88vh; overflow-y:auto; box-shadow:0 30px 60px -15px rgba(0,0,0,.4);
+      border:2px solid rgba(0,167,157,.25); position:relative;
+    }
+    body.dark-mode .feature-content { background:#142838; border-color:#234153; }
+    .feature-header {
+      display:flex; justify-content:space-between; align-items:center;
+      margin-bottom:18px; padding-bottom:12px; border-bottom:2px solid #e6f2f7;
+    }
+    body.dark-mode .feature-header { border-bottom-color:#234153; }
+    .feature-header h3 { font-size:1.2rem; font-weight:800; color:var(--kemenkes-blue-dark); display:flex; align-items:center; gap:8px; }
+    body.dark-mode .feature-header h3 { color:#f0f8fc; }
+    .feature-header h3 i { color:var(--kemenkes-teal); }
+    .btn-close {
+      background:#f2f8fb; border:1px solid #d9e8f0; border-radius:50%; width:36px; height:36px;
+      display:flex; align-items:center; justify-content:center; cursor:pointer;
+      color:var(--kemenkes-blue-dark); font-size:1rem; transition:all .2s; flex-shrink:0;
+    }
+    .btn-close:hover { background:#e6f5f3; border-color:var(--kemenkes-teal); }
+    body.dark-mode .btn-close { background:#1d3445; border-color:#2c4d63; color:#cde8f5; }
+
+    .ktm-full-card {
+      background:#f8fcfe; border-radius:20px; padding:12px; border:2px solid rgba(0,167,157,.2);
+      overflow:hidden;
+    }
+    body.dark-mode .ktm-full-card { background:#0f2231; border-color:#234153; }
+    .ktm-full-card img { width:100%; height:auto; display:block; border-radius:14px; object-fit:contain; }
+
+    .feature-detail {
+      margin-top:16px; background:linear-gradient(135deg,var(--kemenkes-blue-dark) 0%,var(--kemenkes-blue) 60%,var(--kemenkes-teal) 100%);
+      color:white; border-radius:18px; padding:16px 20px; text-align:center;
+    }
+    .feature-detail .nama { font-size:1.15rem; font-weight:800; margin-bottom:3px; }
+    .feature-detail .nim { font-size:.88rem; opacity:.92; margin-bottom:6px; }
+    .feature-detail .prodi { font-size:.8rem; opacity:.88; margin-bottom:8px; }
+    .feature-detail .direktur { font-size:.72rem; opacity:.85; border-top:1px solid rgba(255,255,255,.2); padding-top:8px; }
+
+    .toast {
+      position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px);
+      background:var(--kemenkes-blue-dark); color:white; padding:11px 22px; border-radius:40px;
+      font-size:.85rem; font-weight:600; opacity:0; transition:all .3s; pointer-events:none;
+      z-index:1100; border-left:4px solid var(--kemenkes-teal); max-width:90%;
+    }
+    .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+    @media (max-width:600px) {
+      .app-container { padding:16px; border-radius:26px; }
+      .welcome-bar { flex-direction:column; align-items:flex-start; }
+      .logo-text h1 { font-size:1.3rem; }
+      .logo-icon { width:46px; height:46px; }
+      .ktm-info-inner { padding:16px 18px; }
+      .ktm-info-inner .nama { font-size:1.15rem; }
+      .feature-content { padding:18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- HEADER -->
+    <div class="header">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <img src="https://lh3.googleusercontent.com/u/0/d/1FwONFYE-9scqCD_Zq_xm3_wSRABRf9wY" alt="Logo Poltekkes Kemenkes Malang">
+        </div>
+        <div class="logo-text">
+          <h1>SIA Poltekkes</h1>
+          <span>Kemenkes Malang</span>
+        </div>
+      </div>
+      <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon" id="themeIcon"></i>
+        <span id="themeText">Mode Gelap</span>
+      </div>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="login-section" id="loginSection">
+      <div class="login-card">
+        <div class="badge">Sistem Informasi Akademik</div>
+        <h2>Selamat Datang</h2>
+        <p>Masuk dengan akun mahasiswa Poltekkes Kemenkes Malang</p>
+
+        <div class="input-group">
+          <label>NIM</label>
+          <div class="input-wrapper">
+            <i class="fas fa-id-badge"></i>
+            <input type="text" id="nimInput" placeholder="Contoh: P17521231004" value="P17521231004">
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <div class="input-wrapper">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="passwordInput" placeholder="Masukkan password" value="password">
+          </div>
+        </div>
+
+        <button class="btn-primary" id="loginBtn">
+          <i class="fas fa-arrow-right-to-bracket"></i> Masuk
+        </button>
+
+        <button class="btn-fingerprint" id="fingerprintBtn">
+          <i class="fas fa-fingerprint"></i> Masuk dengan Fingerprint
+        </button>
+
+        <div class="demo-hint">
+          <i class="fas fa-info-circle"></i> Demo: <strong>P17521231004</strong> / <strong>password</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard-section" id="dashboardSection">
+      <div class="welcome-bar">
+        <div>
+          <h2>Selamat Datang, <span id="welcomeName">Muhammad Ega Satria Zachary</span></h2>
+          <p>Silakan pilih menu di bawah ini</p>
+        </div>
+        <button class="btn-logout" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i> Keluar
+        </button>
+      </div>
+
+      <!-- BAR INFO MAHASISWA (bawah tengah) -->
+      <div class="ktm-info-bar">
+        <div class="ktm-info-inner">
+          <div class="nama">MUHAMMAD EGA SATRIA ZACHARY</div>
+          <div class="nim"><i class="fas fa-id-card"></i> P17521231004</div>
+          <div class="prodi"><i class="fas fa-book"></i> D4 KESELAMATAN DAN KESEHATAN KERJA</div>
+          <div class="direktur">
+            <strong>Direktur</strong><br>
+            Dr. Siti Nur Kholifah, SKM., M.Kep., Sp.Kom.
+          </div>
+        </div>
+      </div>
+
+      <!-- MENU FITUR -->
+      <div class="menu-grid">
+        <div class="menu-item" onclick="openFeature('ktm')">
+          <i class="fas fa-id-card"></i><span>E-KTM</span>
+        </div>
+        <div class="menu-item" onclick="showToast('Jadwal kuliah belum tersedia')">
+          <i class="fas fa-calendar-alt"></i><span>Jadwal Kuliah</span>
+        </div>
+        <div class="menu-item" onclick="showToast('KHS belum tersedia')">
+          <i class="fas fa-file-alt"></i><span>KHS</span>
+        </div>
+        <div class="menu-item" onclick="showToast('Pembayaran belum tersedia')">
+          <i class="fas fa-credit-card"></i><span>Pembayaran</span>
+        </div>
+        <div class="menu-item" onclick="showToast('Perpustakaan belum tersedia')">
+          <i class="fas fa-book-open"></i><span>Perpustakaan</span>
+        </div>
+        <div class="menu-item" onclick="showToast('Presensi belum tersedia')">
+          <i class="fas fa-fingerprint"></i><span>Presensi</span>
+        </div>
+        <div class="menu-item" onclick="showToast('Pengaturan belum tersedia')">
+          <i class="fas fa-cog"></i><span>Pengaturan</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN FITUR: E-KTM -->
+  <div class="feature-page" id="featureKtm">
+    <div class="feature-content">
+      <div class="feature-header">
+        <h3><i class="fas fa-id-card"></i> E-KTM</h3>
+        <button class="btn-close" onclick="closeFeature('ktm')">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="ktm-full-card">
+        <img src="https://drive.google.com/thumbnail?id=1FtpdTXbAjnhKc8DmOHTMOu_zwIN_7BJL&sz=w1200" alt="E-KTM Muhammad Ega Satria Zachary">
+      </div>
+      <div class="feature-detail">
+        <div class="nama">MUHAMMAD EGA SATRIA ZACHARY</div>
+        <div class="nim">P17521231004</div>
+        <div class="prodi">D4 KESELAMATAN DAN KESEHATAN KERJA</div>
+        <div class="direktur">Direktur: Dr. Siti Nur Kholifah, SKM., M.Kep., Sp.Kom.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const studentData = {
+      name: 'Muhammad Ega Satria Zachary',
+      nim: 'P17521231004',
+      major: 'D4 Keselamatan dan Kesehatan Kerja',
+      direktur: 'Dr. Siti Nur Kholifah, SKM., M.Kep., Sp.Kom.'
+    };
+
+    const loginSection = document.getElementById('loginSection');
+    const dashboardSection = document.getElementById('dashboardSection');
+    const loginBtn = document.getElementById('loginBtn');
+    const fingerprintBtn = document.getElementById('fingerprintBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const nimInput = document.getElementById('nimInput');
+    const passwordInput = document.getElementById('passwordInput');
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+    const toast = document.getElementById('toast');
+
+    function updateWelcome() {
+      document.getElementById('welcomeName').textContent = studentData.name;
+    }
+
+    function enterDashboard() {
+      loginSection.style.display = 'none';
+      dashboardSection.style.display = 'flex';
+      updateWelcome();
+    }
+
+    function login() {
+      const nim = nimInput.value.trim();
+      const password = passwordInput.value.trim();
+      if (nim === 'P17521231004' && password === 'password') {
+        enterDashboard();
+        showToast('Login berhasil! Selamat datang.');
+        sessionStorage.setItem('loggedIn', 'true');
+      } else {
+        showToast('NIM atau password salah.');
+      }
+    }
+
+    function loginWithFingerprint() {
+      if (window.FingerprintHandler && typeof window.FingerprintHandler.startFingerprintScan === 'function') {
+        window.FingerprintHandler.startFingerprintScan();
+      } else {
+        showToast('Memindai fingerprint...');
+        setTimeout(() => {
+          enterDashboard();
+          sessionStorage.setItem('loggedIn', 'true');
+          showToast('Fingerprint terverifikasi. Selamat datang!');
+        }, 1200);
+      }
+    }
+
+    window.onFingerprintSuccess = function () {
+      enterDashboard();
+      sessionStorage.setItem('loggedIn', 'true');
+      showToast('Fingerprint terverifikasi. Selamat datang!');
+    };
+    window.onFingerprintFailure = function () {
+      showToast('Fingerprint tidak cocok, coba lagi.');
+    };
+
+    function logout() {
+      loginSection.style.display = 'flex';
+      dashboardSection.style.display = 'none';
+      nimInput.value = 'P17521231004';
+      passwordInput.value = 'password';
+      sessionStorage.removeItem('loggedIn');
+      showToast('Anda telah keluar.');
+    }
+
+    // Buka/tutup halaman fitur
+    function openFeature(name) {
+      if (name === 'ktm') {
+        document.getElementById('featureKtm').classList.add('active');
+      }
+    }
+    function closeFeature(name) {
+      if (name === 'ktm') {
+        document.getElementById('featureKtm').classList.remove('active');
+      }
+    }
+
+    // Tutup overlay jika klik di luar konten
+    document.getElementById('featureKtm').addEventListener('click', function(e) {
+      if (e.target === this) this.classList.remove('active');
+    });
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    let darkMode = localStorage.getItem('darkMode') === 'true';
+    function applyTheme() {
+      if (darkMode) {
+        document.body.classList.add('dark-mode');
+        themeIcon.className = 'fas fa-sun';
+        themeText.textContent = 'Mode Terang';
+      } else {
+        document.body.classList.remove('dark-mode');
+        themeIcon.className = 'fas fa-moon';
+        themeText.textContent = 'Mode Gelap';
+      }
+      localStorage.setItem('darkMode', darkMode);
+    }
+    themeToggle.addEventListener('click', () => { darkMode = !darkMode; applyTheme(); });
+
+    if (sessionStorage.getItem('loggedIn') === 'true') {
+      enterDashboard();
+    }
+
+    loginBtn.addEventListener('click', login);
+    fingerprintBtn.addEventListener('click', loginWithFingerprint);
+    passwordInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') login(); });
+    logoutBtn.addEventListener('click', logout);
+
+    applyTheme();
+    updateWelcome();
+  </script>
+</body>
+</html>
